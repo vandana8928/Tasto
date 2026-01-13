@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAP Horizontal Scroll with Scale</title>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: #fff;
+    }
+
+    /* ========== SECTION LAYOUT ========== */
+    .h-section {
+      padding: 40px 40px 40px;   /* yahin se bottom gap control hoga */
+      position: relative;
+      background: #020617;
+      overflow: hidden;
+    }
+
+    /* Ab koi fixed height nahi – jitna content, utni height */
+    .pin-box {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    /* ========== HORIZONTAL CARD ROW ========== */
+    .cards-wrapper {
+      overflow: clip;
+      width: 100%;
+    }
+
+    .cards {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .card {
+      flex: 0 0 320px;
+      height: 260px;
+      border-radius: 32px;
+      background: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      font-weight: bold;
+      transform: scale(0.85); /* initial scale */
+      transform-origin: center center;
+      transition: box-shadow 0.25s ease-out;
+    }
+
+    .card--active {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SECTION 1 -->
+  <section class="h-section">
+    <div class="pin-box">
+      <h2 class="section-title">Section 1</h2>
+      <div class="cards-wrapper">
+        <div class="cards">
+          <div class="card">1</div>
+          <div class="card" style="flex-basis: 380px;">2</div>
+          <div class="card">3</div>
+          <div class="card" style="flex-basis: 260px;">4</div>
+          <div class="card">5</div>
+          <div class="card">6</div>
+          <div class="card">7</div>
+          <div class="card">8</div>
+          <div class="card">9</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="h-section">
+    <div class="pin-box">
+      <h2 class="section-title">Section 2</h2>
+      <div class="cards-wrapper">
+        <div class="cards">
+          <div class="card">A</div>
+          <div class="card">B</div>
+          <div class="card">C</div>
+          <div class="card">D</div>
+          <div class="card">E</div>
+          <div class="card">F</div>
+          <div class="card">G</div>
+          <div class="card">H</div>
+          <div class="card">I</div>
+          <div class="card">J</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="h-section">
+    <div class="pin-box">
+      <h2 class="section-title">Section 3</h2>
+      <div class="cards-wrapper">
+        <div class="cards">
+          <div class="card">α</div>
+          <div class="card">β</div>
+          <div class="card">γ</div>
+          <div class="card">δ</div>
+          <div class="card">ε</div>
+          <div class="card">ζ</div>
+          <div class="card">η</div>
+          <div class="card">θ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    function setupHorizontalSection(section) {
+      const pinBox         = section.querySelector(".pin-box");
+      const cardsWrapper   = section.querySelector(".cards-wrapper");
+      const cardsContainer = section.querySelector(".cards");
+      const cards          = gsap.utils.toArray(section.querySelectorAll(".card"));
+
+      const numCards = cards.length;
+      const maxIndex = numCards - 1;
+
+      // initial scale
+      gsap.set(cards, { scale: 0.85 });
+      gsap.set(cardsContainer, { xPercent: 50 });
+
+      const tl = gsap.timeline({ defaults: { ease: "none" } });
+
+      tl.to(cardsContainer, {
+        xPercent: 50 - 50 * maxIndex
+      });
+
+      ScrollTrigger.create({
+        animation: tl,
+        trigger: section,
+        start: "top top",
+        end: () => "+=" + cardsWrapper.offsetWidth,
+        scrub: 0.5,
+        pin: pinBox,
+        pinSpacing: false,   // ⭐ koi extra bottom space nahi add karega
+        anticipatePin: 1,
+        snap: {
+          snapTo: (value) => {
+            const step = 1 / maxIndex;
+            return Math.round(value / step) * step;
+          },
+          duration: 0.3,
+          ease: "power2.out"
+        },
+        onUpdate: (self) => {
+          const current = self.progress * maxIndex;
+
+          cards.forEach((card, i) => {
+            const dist    = Math.abs(current - i);
+            const clamped = Math.min(dist, 1);
+            const base    = 0.85;
+            const scale   = 1 - (1 - base) * clamped;
+
+            gsap.to(card, {
+              scale,
+              duration: 0.25,
+              overwrite: true
+            });
+
+            card.classList.toggle("card--active", dist < 0.25);
+          });
+        }
+      });
+    }
+
+    gsap.utils.toArray(".h-section").forEach(setupHorizontalSection);
+
+    window.addEventListener("load", () => {
+      ScrollTrigger.refresh();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Tasto Favicon</title>
+  <!-- Yellow rounded square -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#FFD60A"></rect>
+  <!-- Black "T" monogram -->
+  <path fill="#0A0A0A" d="M18 20h28v8H36v24h-8V28H18z"></path>
+</svg>

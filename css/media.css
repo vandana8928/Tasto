@@ -1,0 +1,54 @@
+@media(max-width:1700px){
+
+}
+@media(max-width:1599px){
+    
+}
+@media(max-width:1300px){
+    
+}
+@media(max-width:1250px){
+     .hero-section{padding: 3rem ;}
+     .shop-wrap{grid-template-columns: 1fr 1fr 1fr;}
+}
+@media(max-width:1023px){
+    h1{font-size: 2rem;}
+    .shop-wrap{grid-template-columns: 1fr 1fr;row-gap: 2rem;}
+    .menu{width: 30%;}
+    
+}
+@media(max-width:650px){
+    h1{font-size: 1.5rem;}
+    h2{font-size: 1rem;}
+    header{padding: 1rem; align-items: center;}
+   .nav-link_wrap{position: fixed; top:3.75rem;left:0;
+    right:0;background:var(--color1); ;transform: translateX(100%);}
+   .nav-link_wrap.active { transform: translateX(0%);}
+    header .nav-links{flex-direction: column;align-items: end;padding: 2rem;gap: 1rem;}
+    header .nav-links li a{font-size: 1rem; margin-top: 1rem;}
+    .nav-menu{display: block;  position: absolute; right: 20px;width: 25px; height: 20px; background: none;
+        border: none; border-bottom: solid 2px black;cursor: pointer; }
+        .nav-menu::before,.nav-menu::after{
+        content: ''; display: block;width: 100%;height: 2px;
+        background:black;margin: 4.5px 0; transform-origin: 8px 1px;transition: ease .3s all;}
+    .nav-menu.active:after { transform: rotate(-45deg);}
+    .nav-menu.active:before {transform: rotate(45deg); }
+    .nav-menu.active {border-bottom: none;}
+    .hero-section{padding: 1rem;}
+    .service-wrap{grid-template-columns: 1fr; row-gap: 2rem;}
+    /*shop*/
+    .shop-wrap{grid-template-columns: 1fr;row-gap: 2rem;}
+    /*footer*/
+    footer .footer-top-wrap{grid-template-columns: 1fr ; row-gap: 1rem;column-gap: 1rem;}
+     .footer-btm {font-size: 0.6rem;}
+     .footer-btm ul{column-gap: 1rem;}
+    /*shop*/
+     .menu{width: 50%;}
+     .form-wrap{display: flex; flex-direction: column-reverse; row-gap: 1rem;}
+   /*about*/
+    .about-wrapper{display: flex; flex-direction: column-reverse;gap:1rem}
+    .about-wrapper:last-child{flex-direction: column;}
+    .about-wrapper img{height: 300px;}
+    .blog-wrap{grid-template-columns: 1fr;}
+    .form-wrapper{width: 90%;}
+}
